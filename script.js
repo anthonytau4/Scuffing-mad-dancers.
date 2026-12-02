@@ -418,20 +418,20 @@
     new: {
       kicker: 'Published beginner class',
       title: 'Friday Beginners',
-      copy: 'The beginner class runs every Friday from 6:30 PM–7:30 PM at Tawa School Hall.',
-      facts: ['Friday', '6:30 PM–7:30 PM', 'Beginners']
+      copy: 'The beginner class runs every Friday from 6:30 PM–8:00 PM at Tawa School Hall.',
+      facts: ['Friday', '6:30 PM–8:00 PM', 'Beginners · $8']
     },
     all: {
       kicker: 'Published improver class',
       title: 'Stay on for Improvers',
-      copy: 'Stay on after beginners every Friday from 7:30 PM–8:00 PM at Tawa School Hall.',
-      facts: ['Friday', '7:30 PM–8:00 PM', 'Improvers']
+      copy: 'Stay on after beginners every Friday from 8:00 PM–8:30 PM at Tawa School Hall.',
+      facts: ['Friday', '8:00 PM–8:30 PM', '$10 total for both']
     },
     both: {
       kicker: 'The full published Friday session',
       title: 'Beginners + Improvers',
-      copy: 'Beginners run 6:30 PM–7:30 PM, then stay on for improvers from 7:30 PM–8:00 PM. The Friday session is $8.',
-      facts: ['Every Friday', '6:30 PM–8:00 PM', '$8']
+      copy: 'Beginners run 6:30 PM–8:00 PM, then stay on for improvers from 8:00 PM–8:30 PM. It’s $10 total for both classes.',
+      facts: ['Every Friday', '6:30 PM–8:30 PM', '$10 total']
     }
   };
 
