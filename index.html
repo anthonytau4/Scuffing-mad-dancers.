@@ -90,6 +90,30 @@
   }
   </script>
   <script defer src="./festive.js?v=1" data-site="dance"></script>
+  <style>
+    .holiday-class-notice { display:none; margin:0 0 1.35rem; padding:1rem 1.2rem; background:#fff3e9; color:#281b14; border:1px solid #dd672e; border-left:5px solid #c14c15; border-radius:8px; }
+    .holiday-class-notice strong { display:block; font-size:1.15rem; line-height:1.25; }
+    .holiday-class-notice p { margin:.35rem 0 0; }
+    .smd-free-friday [data-class-notice="free"], .smd-summer-break [data-class-notice="break"] { display:block; }
+    :is(.smd-free-friday,.smd-summer-break) :is(#pricing [data-regular-pricing],#class-finder) { display:none!important; }
+  </style>
+  <script>
+    (function () {
+      const freeStarts = Date.parse('2026-12-15T00:00:00+13:00');
+      const freeEnds = Date.parse('2026-12-18T20:30:00+13:00');
+      const breakEnds = Date.parse('2027-01-15T00:00:00+13:00');
+      function refreshNotice() {
+        const now = Date.now();
+        const classes = document.documentElement.classList;
+        classes.toggle('smd-free-friday', now >= freeStarts && now < freeEnds);
+        classes.toggle('smd-summer-break', now >= freeEnds && now < breakEnds);
+      }
+      refreshNotice();
+      window.addEventListener('pageshow', refreshNotice);
+      document.addEventListener('visibilitychange', refreshNotice);
+      window.setInterval(refreshNotice, 60000);
+    })();
+  </script>
 </head>
 <body>
 
@@ -283,6 +307,15 @@
     <!-- Classes / Schedule -->
     <section class="section section-alt" id="schedule">
       <div class="container">
+        <aside class="holiday-class-notice" data-class-notice="free" aria-label="Free Friday class">
+          <strong>Friday 18 December: Free for everyone</strong>
+          <p>Last class of the year at Tawa School Hall, 6A Oxford Street. Beginners 6:30–8:00 pm, Improvers 8:00–8:30 pm. No payment or booking needed.</p>
+          <p>Classes resume Friday 15 January 2027.</p>
+        </aside>
+        <aside class="holiday-class-notice" data-class-notice="break" aria-label="Summer class break">
+          <strong>Classes resume Friday 15 January 2027</strong>
+          <p>We’re on a short summer break. See you back at Tawa School Hall on Friday 15 January.</p>
+        </aside>
         <div class="section-header center" data-reveal>
           <p class="eyebrow">When &amp; where</p>
           <h2>Every <span class="accent">Friday</span>.</h2>
@@ -444,13 +477,22 @@
     <!-- Pricing -->
     <section class="section" id="pricing">
       <div class="container">
+        <aside class="holiday-class-notice" data-class-notice="free" aria-label="Free Friday class">
+          <strong>Friday 18 December: Free for everyone</strong>
+          <p>Last class of the year at Tawa School Hall, 6A Oxford Street. Beginners 6:30–8:00 pm, Improvers 8:00–8:30 pm. No payment or booking needed.</p>
+          <p>Classes resume Friday 15 January 2027.</p>
+        </aside>
+        <aside class="holiday-class-notice" data-class-notice="break" aria-label="Summer class break">
+          <strong>Classes resume Friday 15 January 2027</strong>
+          <p>We’re on a short summer break. See you back at Tawa School Hall on Friday 15 January.</p>
+        </aside>
         <div class="section-header center" data-reveal>
           <p class="eyebrow">Pricing</p>
           <h2>Friday class <span class="accent">pricing</span>.</h2>
-          <p class="section-sub">Pay by EFTPOS or cash on the night, or by bank transfer beforehand.</p>
+          <p class="section-sub" data-regular-pricing>Pay by EFTPOS or cash on the night, or by bank transfer beforehand.</p>
         </div>
 
-        <div class="pricing-grid" data-reveal data-reveal-stagger>
+        <div class="pricing-grid" data-regular-pricing data-reveal data-reveal-stagger>
           <article class="price-card price-card--featured">
             <div class="price-badge">Every Friday</div>
             <h3>Friday Session</h3>
@@ -468,9 +510,9 @@
           </article>
         </div>
 
-        <p class="pricing-note center" data-reveal><strong>We have EFTPOS now!</strong> Beginners are $8, or $10 total for both classes.</p>
+        <p class="pricing-note center" data-regular-pricing data-reveal><strong>We have EFTPOS now!</strong> Beginners are $8, or $10 total for both classes.</p>
 
-        <div class="bank-box" data-reveal>
+        <div class="bank-box" data-regular-pricing data-reveal>
           <p class="bank-label">Prefer bank transfer?</p>
           <strong>PETER REYNOLDS</strong>
           <code id="bank-number">02-0552-0027244-005</code>
