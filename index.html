@@ -94,19 +94,17 @@
     .holiday-class-notice { display:none; margin:0 0 1.35rem; padding:1rem 1.2rem; background:#fff3e9; color:#281b14; border:1px solid #dd672e; border-left:5px solid #c14c15; border-radius:8px; }
     .holiday-class-notice strong { display:block; font-size:1.15rem; line-height:1.25; }
     .holiday-class-notice p { margin:.35rem 0 0; }
-    .smd-free-friday [data-class-notice="free"], .smd-summer-break [data-class-notice="break"] { display:block; }
-    :is(.smd-free-friday,.smd-summer-break) :is(#pricing [data-regular-pricing],#class-finder) { display:none!important; }
+    .smd-summer-break [data-class-notice="break"] { display:block; }
+    .smd-summer-break :is(#pricing [data-regular-pricing],#class-finder) { display:none!important; }
   </style>
   <script>
     (function () {
-      const freeStarts = Date.parse('2026-12-15T00:00:00+13:00');
-      const freeEnds = Date.parse('2026-12-18T20:30:00+13:00');
+      const breakStarts = Date.parse('2026-12-18T20:30:00+13:00');
       const breakEnds = Date.parse('2027-01-15T00:00:00+13:00');
       function refreshNotice() {
         const now = Date.now();
         const classes = document.documentElement.classList;
-        classes.toggle('smd-free-friday', now >= freeStarts && now < freeEnds);
-        classes.toggle('smd-summer-break', now >= freeEnds && now < breakEnds);
+        classes.toggle('smd-summer-break', now >= breakStarts && now < breakEnds);
       }
       refreshNotice();
       window.addEventListener('pageshow', refreshNotice);
@@ -300,11 +298,6 @@
     <!-- Classes / Schedule -->
     <section class="section section-alt" id="schedule">
       <div class="container">
-        <aside class="holiday-class-notice" data-class-notice="free" aria-label="Free Friday class">
-          <strong>Friday 18 December: Free for everyone</strong>
-          <p>Last class of the year at Tawa School Hall, 6A Oxford Street. Beginners 6:30–8:00 pm, Improvers 8:00–8:30 pm. No payment or booking needed.</p>
-          <p>Classes resume Friday 15 January 2027.</p>
-        </aside>
         <aside class="holiday-class-notice" data-class-notice="break" aria-label="Summer class break">
           <strong>Classes resume Friday 15 January 2027</strong>
           <p>We’re on a short summer break. See you back at Tawa School Hall on Friday 15 January.</p>
@@ -444,11 +437,6 @@
     <!-- Pricing -->
     <section class="section" id="pricing">
       <div class="container">
-        <aside class="holiday-class-notice" data-class-notice="free" aria-label="Free Friday class">
-          <strong>Friday 18 December: Free for everyone</strong>
-          <p>Last class of the year at Tawa School Hall, 6A Oxford Street. Beginners 6:30–8:00 pm, Improvers 8:00–8:30 pm. No payment or booking needed.</p>
-          <p>Classes resume Friday 15 January 2027.</p>
-        </aside>
         <aside class="holiday-class-notice" data-class-notice="break" aria-label="Summer class break">
           <strong>Classes resume Friday 15 January 2027</strong>
           <p>We’re on a short summer break. See you back at Tawa School Hall on Friday 15 January.</p>
